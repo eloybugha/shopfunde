@@ -1,8 +1,9 @@
-<!doctype html>
-<html lang="de">
+<!DOCTYPE html>
+<html lang="de" translate="no">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="google" content="notranslate">
 
   <title>Medikamentenbox mit ausklappbaren Fächern für die Hausapotheke | ShopFunde</title>
   <meta name="description" content="Medikamentenbox mit zwei ausklappbaren Fächern und einem tiefen Bodenfach. Mit Produktvideo und Tipps zur passenden Größe für deine Hausapotheke.">
@@ -51,163 +52,223 @@
 
   <style>
     :root {
-      --navy: #111a2d;
       --orange: #ff5a1f;
-      --muted: #526074;
-      --line: #e1e3e7;
+      --navy: #111a2d;
+      --muted: #596579;
+      --line: #e7e7e7;
       --cream: #fff8ee;
     }
 
     * { box-sizing: border-box; }
-    html { scroll-padding-top: 88px; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+    }
+
     body {
       margin: 0;
-      color: var(--navy);
-      background: white;
-      font: 16px/1.65 system-ui, sans-serif;
+      color: #151c2c;
+      font: 16px/1.7 system-ui, sans-serif;
     }
 
     a { color: inherit; }
-    a:focus-visible, summary:focus-visible, video:focus-visible {
-      outline: 3px solid #9a390e;
-      outline-offset: 4px;
-    }
+    img { display: block; max-width: 100%; height: auto; }
+    [hidden] { display: none !important; }
 
     .container {
       width: min(1180px, calc(100% - 32px));
-      margin-inline: auto;
+      margin: auto;
     }
+
+    h1, h2, h3 {
+      line-height: 1.15;
+      overflow-wrap: break-word;
+      hyphens: auto;
+    }
+
+    h1 {
+      margin: 12px 0 24px;
+      font-size: clamp(2.4rem, 5vw, 4.6rem);
+      letter-spacing: -.05em;
+    }
+
+    h2 {
+      margin: 0 0 24px;
+      font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+      letter-spacing: -.035em;
+    }
+
+    h3 { margin: 0 0 12px; font-size: 1.25rem; }
 
     .skip {
       position: absolute;
-      left: 12px;
       top: -100px;
-      z-index: 10;
-      padding: 10px 18px;
+      z-index: 100;
       background: white;
+      padding: 12px;
     }
-    .skip:focus { top: 8px; }
+
+    .skip:focus { top: 4px; }
 
     header {
       position: sticky;
       top: 0;
-      z-index: 5;
-      background: white;
+      z-index: 50;
+      background: #fffffff5;
       border-bottom: 1px solid var(--line);
     }
 
-    .topbar, .brand, nav, .actions {
+    .nav, .brand, nav, .actions {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 18px;
     }
 
-    .topbar { min-height: 70px; justify-content: space-between; }
-    .brand, .topbar nav a, .button { text-decoration: none; font-weight: 750; }
-    .brand { gap: 9px; font-size: 1.45rem; }
-    .brand img { border-radius: 10px; }
-    .brand b { color: #bc400f; }
-    nav, .actions { flex-wrap: wrap; }
+    .nav { justify-content: space-between; min-height: 76px; }
+    .brand, nav a, .button { text-decoration: none; font-weight: 750; }
+    .brand { gap: 10px; font-size: 1.5rem; }
+    .brand img { border-radius: 12px; }
+    .brand b { color: var(--orange); }
 
     .button {
       display: inline-block;
-      padding: 12px 18px;
-      border-radius: 12px;
+      text-align: center;
+      padding: 13px 20px;
+      border-radius: 13px;
       background: var(--orange);
       color: var(--navy);
-      text-align: center;
     }
+
     .button:hover { background: #ff7949; }
-    .secondary { background: white; border: 1px solid var(--line); }
+
+    .secondary {
+      background: white;
+      color: var(--navy);
+      border: 1px solid var(--line);
+    }
+
     .secondary:hover { background: var(--cream); }
 
     .hero {
-      padding: 26px 0 44px;
-      background: linear-gradient(135deg, #fffaf2, #fff0dc);
+      padding: 36px 0 48px;
+      background:
+        radial-gradient(circle at 90% 10%, #ffe4a0, transparent 28%),
+        linear-gradient(135deg, #fffaf2, #fff0dc);
     }
 
-    .hero-grid, .cards {
+    .hero-grid, .two, .media, .faq {
       display: grid;
+      gap: 22px;
+    }
+
+    .hero-grid, .two {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 32px;
-      align-items: start;
     }
 
-    h1, h2, h3 { line-height: 1.14; text-wrap: balance; }
-    h1 {
-      margin: 12px 0 18px;
-      font-size: clamp(2.15rem, 4.6vw, 4.2rem);
-      letter-spacing: -.045em;
-      hyphens: auto;
+    .hero-grid { gap: 40px; align-items: start; }
+    .media { min-width: 0; }
+
+    .label {
+      color: #a63910;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      font-size: .8rem;
+      font-weight: 800;
     }
-    h2 { margin: 0 0 20px; font-size: clamp(1.65rem, 3vw, 2.45rem); }
-    h3 { margin: 0 0 8px; font-size: 1.2rem; }
+
     .lead { font-size: 1.1rem; }
-    .crumb, figcaption, .small { color: var(--muted); font-size: .93rem; }
-    .crumb { margin: 0 0 20px; }
-    .actions { margin: 20px 0; }
+    .crumb, .muted, figcaption { color: var(--muted); font-size: .92rem; }
+    .actions { flex-wrap: wrap; margin: 24px 0; }
 
-    figure, .card, details {
-      margin: 0;
-      padding: 18px;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: white;
+    .note, .disclosure {
+      background: var(--cream);
+      color: #674716;
+      padding: 16px;
     }
-    figure { padding: 9px; }
-    figure img, video {
+
+    .note { border-radius: 14px; }
+
+    figure, .card, .banner, details, .table-wrap {
+      margin: 0;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+    }
+
+    figure {
+      min-width: 0;
+      padding: 10px;
+      box-shadow: 0 18px 45px #111a2d14;
+    }
+
+    .hero-photo { width: 100%; }
+    figcaption { padding: 10px; }
+
+    video {
       display: block;
       width: 100%;
       height: auto;
-      border-radius: 11px;
+      max-height: 65vh;
+      border-radius: 12px;
+      background: var(--navy);
     }
-    video { max-height: 65vh; background: var(--navy); }
-    figcaption { padding: 9px 6px 3px; }
 
-    .section { padding: 46px 0; }
-    .soft { background: #f6f7f9; }
-    .card p, details p { margin: 0; }
-    .video-wrap { max-width: 640px; }
+    .banner {
+      max-width: 380px;
+      padding: 18px;
+      margin-top: 22px;
+      animation: glow 3s ease-in-out infinite;
+    }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      background: white;
+    .banner img { margin: auto; }
+    .banner small { display: block; margin-top: 10px; color: var(--muted); }
+
+    @keyframes glow {
+      50% {
+        border-color: var(--orange);
+        box-shadow: 0 0 20px #ff5a1f33;
+      }
     }
-    caption { padding-bottom: 12px; text-align: left; }
-    th, td {
-      padding: 13px 12px;
-      border-bottom: 1px solid var(--line);
-      text-align: left;
-      vertical-align: top;
-    }
-    th { width: 30%; }
-    details + details { margin-top: 10px; }
+
+    .section { padding: 60px 0; }
+    .soft { background: #f7f8fb; }
+    .card, details { padding: 22px; }
+    .card p, details p { color: var(--muted); margin-bottom: 0; }
+    .table-wrap { overflow: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    caption, th, td { text-align: left; padding: 14px 18px; }
+    th, td { border-top: 1px solid var(--line); vertical-align: top; }
+    thead { background: var(--cream); }
     summary { cursor: pointer; font-weight: 750; }
-    details[open] summary { margin-bottom: 10px; }
 
-    .offer {
-      padding: clamp(20px, 4vw, 40px);
-      border-radius: 20px;
+    .cta {
+      padding: 36px;
       background: var(--navy);
       color: white;
-    }
-    footer { padding: 30px 0; background: var(--navy); color: white; }
-    footer nav { margin: 12px 0; }
-    [hidden] { display: none !important; }
-
-    @media (max-width: 800px) {
-      .hero-grid, .cards { grid-template-columns: 1fr; gap: 18px; }
-      .topbar nav a:not(.button) { display: none; }
+      border-radius: 24px;
     }
 
-    @media (max-width: 480px) {
-      .topbar { min-height: 60px; }
-      .topbar .button { padding: 8px 12px; }
-      .section { padding: 32px 0; }
-      .actions { gap: 10px; }
+    footer { padding: 38px 0; background: var(--navy); color: #d8dce3; }
+    footer nav { flex-wrap: wrap; }
+    :focus-visible { outline: 3px solid #ad400f; outline-offset: 3px; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .two { grid-template-columns: 1fr; }
+      .nav nav a:not(.button) { display: none; }
+    }
+
+    @media (max-width: 650px) {
+      .section { padding: 42px 0; }
       .actions .button { width: 100%; }
-      th, td { padding: 10px 7px; }
+      .nav { gap: 8px; }
+      .nav .button { padding: 10px 12px; }
+      caption, th, td { padding: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .banner { animation: none; }
     }
   </style>
 </head>
@@ -216,14 +277,17 @@
   <a class="skip" href="#inhalt">Zum Inhalt</a>
 
   <header>
-    <div class="container topbar">
+    <div class="container nav">
       <a class="brand" href="/" aria-label="ShopFunde Startseite">
-        <img src="/assets/shopfunde-icon.png" width="42" height="42" alt="">
-        <span translate="no">Shop<b>Funde</b></span>
+        <img src="/assets/shopfunde-icon.png" width="46" height="46" alt="">
+        <span>Shop<b>Funde</b></span>
       </a>
+
       <nav aria-label="Hauptnavigation">
+        <a href="/">Startseite</a>
         <a href="#produktvideo">Produktvideo</a>
         <a href="#kaufhilfe">Kaufhilfe</a>
+        <a href="#weitere-ideen">Weitere Ideen</a>
         <a class="button" href="#angebot">Zum Angebot</a>
       </nav>
     </div>
@@ -232,10 +296,13 @@
   <main id="inhalt">
     <section class="hero" aria-labelledby="titel">
       <div class="container">
-        <p class="crumb"><a href="/">Startseite</a> / Haushalt / Aufbewahrung</p>
+        <p class="crumb">
+          <a href="/">Startseite</a> / Haushalt / Aufbewahrung
+        </p>
 
         <div class="hero-grid">
           <div>
+            <p class="label">Haushalt · Aufbewahrung</p>
             <h1 id="titel">Medikamentenbox mit ausklappbaren Fächern für die Hausapotheke</h1>
 
             <p class="lead">
@@ -253,109 +320,157 @@
             </p>
 
             <div class="actions">
-              <a class="button"
-                 href="https://www.tkqlhce.com/click-101879213-15584362?url=https%3A%2F%2Fwww.temu.com%2Fde-en%2F1pc-small-medium-large-and-enlarged-sizes-for-you--from-medicine-storage-box-medicine-box-lid-type-storage-box-multi-layer-high-quality-plastic-medicine-box-multifunctional-flip-type-household-medicine-storage-and-sorting-box-g-601100494981461.html"
-                 target="_blank" rel="sponsored nofollow noopener"
-                 data-affiliate="temu" data-link-type="item" data-placement="hero">
-                Produkt bei Temu ansehen →
-              </a>
+              <a
+                class="button"
+                href="https://www.tkqlhce.com/click-101879213-15584362?url=https%3A%2F%2Fwww.temu.com%2Fde-en%2F1pc-small-medium-large-and-enlarged-sizes-for-you--from-medicine-storage-box-medicine-box-lid-type-storage-box-multi-layer-high-quality-plastic-medicine-box-multifunctional-flip-type-household-medicine-storage-and-sorting-box-g-601100494981461.html"
+                target="_blank"
+                rel="sponsored nofollow noopener"
+                data-affiliate="temu"
+                data-link-type="item"
+                data-placement="hero"
+              >Produkt bei Temu ansehen →</a>
+
               <a class="button secondary" href="#produktvideo">Zum Produktvideo</a>
             </div>
 
-            <p class="small">
+            <div class="promo-slot">
+              <a
+                data-promo
+                data-affiliate="temu"
+                data-link-type="promo"
+                data-placement="hero-promo"
+                hidden
+              >Temu-Angebote entdecken</a>
+            </div>
+
+            <p class="note">
               <strong>Werbung / Affiliate-Link.</strong>
-              Bei einem Kauf über unseren Link erhalten wir möglicherweise
+              Bei einem Kauf über unsere Links erhalten wir möglicherweise
               eine Provision. Für dich entstehen dadurch keine zusätzlichen Kosten.
             </p>
 
-            <div class="promo-slot">
-              <a data-promo data-affiliate="temu" data-link-type="promo"
-                 data-placement="hero-promo" hidden>Temu-Angebote entdecken</a>
-            </div>
+            <p class="muted">
+              Am <time datetime="2026-11-27">27. November 2026</time> zeigte das
+              Angebot 14,78 €. Die zugehörige Größe war nicht eindeutig erkennbar.
+              Den Preis deiner Auswahl siehst du bei Temu.
+            </p>
+
+            <aside class="banner" aria-label="Allgemeine Werbung für Temu">
+              <p class="label">Werbung · Temu</p>
+              <a
+                href="https://www.kqzyfj.com/click-101879213-15623152"
+                target="_blank"
+                rel="sponsored nofollow noopener"
+                data-affiliate="temu"
+                data-link-type="banner"
+                data-placement="hero-banner"
+              >
+                <img
+                  src="https://www.ftjcfx.com/image-101879213-15623152"
+                  width="320"
+                  height="250"
+                  loading="lazy"
+                  alt="Aktuelle Temu-Aktion ansehen"
+                >
+              </a>
+              <small>Der Banner führt zur allgemeinen Temu-Aktion.</small>
+            </aside>
           </div>
 
-          <figure>
-            <img src="/assets/haushalt/medikamentenbox-mit-ausklappbaren-faechern-hero.png"
-                 width="1254" height="1254" fetchpriority="high"
-                 alt="Illustration einer geöffneten cremefarbenen Medikamentenbox mit zwei versetzten Ablagen über dem Bodenfach">
-            <figcaption>
-              Illustration der Fächeraufteilung. Auf dem Variantenbild beim Händler
-              siehst du die Ausstattung der gewählten Box.
-            </figcaption>
-          </figure>
+          <div class="media">
+            <figure>
+              <img
+                class="hero-photo"
+                src="/assets/haushalt/medikamentenbox-mit-ausklappbaren-faechern-hero.png"
+                width="1254"
+                height="1254"
+                fetchpriority="high"
+                alt="Illustration einer geöffneten cremefarbenen Medikamentenbox mit zwei versetzten Ablagen über dem Bodenfach"
+              >
+              <figcaption>
+                Illustration der Fächeraufteilung. Auf dem Variantenbild beim
+                Händler siehst du die Ausstattung der gewählten Box.
+              </figcaption>
+            </figure>
+
+            <figure id="produktvideo" aria-labelledby="videotitel">
+              <video
+                controls
+                playsinline
+                preload="none"
+                poster="/assets/haushalt/medikamentenbox-mit-ausklappbaren-faechern-hero.png"
+                aria-label="Produktvideo zur Medikamentenbox mit Klappfächern"
+              >
+                <source
+                  src="/assets/ccf7c6344766901c96b562f3899f4b02ac50e09bgs2CV.f30.mp4"
+                  type="video/mp4"
+                >
+                Dein Browser unterstützt die Videowiedergabe nicht.
+              </video>
+              <figcaption>
+                <strong id="videotitel">Die Medikamentenbox im Produktvideo</strong>
+                <p>
+                  Achte beim Anschauen auf den Platz hinter der Box. Wenn du sie
+                  im Regal öffnen möchtest, brauchen der Deckel und die
+                  ausgeklappten Ablagen dort Bewegungsfreiheit.
+                </p>
+                <a href="/assets/ccf7c6344766901c96b562f3899f4b02ac50e09bgs2CV.f30.mp4">
+                  Produktvideo als MP4 öffnen
+                </a>
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="produktvideo" aria-labelledby="videotitel">
-      <div class="container hero-grid">
-        <div>
-          <h2 id="videotitel">Die Medikamentenbox im Produktvideo</h2>
-          <p>
-            Achte beim Anschauen auf den Platz hinter der Box. Wenn du sie im
-            Regal öffnen möchtest, brauchen der Deckel und die ausgeklappten
-            Ablagen dort Bewegungsfreiheit.
-          </p>
-        </div>
-
-        <figure class="video-wrap">
-          <video controls playsinline preload="none"
-                 poster="/assets/haushalt/medikamentenbox-mit-ausklappbaren-faechern-hero.png"
-                 aria-label="Produktvideo zur Medikamentenbox mit Klappfächern">
-            <source src="/assets/ccf7c6344766901c96b562f3899f4b02ac50e09bgs2CV.f30.mp4"
-                    type="video/mp4">
-            Dein Browser unterstützt die Videowiedergabe nicht.
-          </video>
-          <figcaption>
-            <a href="/assets/ccf7c6344766901c96b562f3899f4b02ac50e09bgs2CV.f30.mp4">
-              Produktvideo als MP4 öffnen
-            </a>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="section soft" aria-labelledby="ausstattung">
+    <section class="section" id="produktdaten" aria-labelledby="ausstattung">
       <div class="container">
+        <p class="label">Produktdaten</p>
         <h2 id="ausstattung">Ausstattung und Varianten im Überblick</h2>
 
-        <table>
-          <caption>Angaben aus dem gezeigten Temu-Angebot</caption>
-          <tbody>
-            <tr>
-              <th scope="row">Aufteilung</th>
-              <td>Die abgebildete Ausführung hat zwei ausklappbare Ablagen und ein tieferes Bodenfach.</td>
-            </tr>
-            <tr>
-              <th scope="row">Gehäuse</th>
-              <td>Kunststoffbox mit Klappdeckel, Tragegriff und Verschluss an der Vorderseite.</td>
-            </tr>
-            <tr>
-              <th scope="row">Größen</th>
-              <td>Im Angebot sind Small, Medium, Large und Extra Large aufgeführt.</td>
-            </tr>
-            <tr>
-              <th scope="row">Innenausstattung</th>
-              <td>Die Auswahl enthält auch „No Partition“. Vergleiche die Innenansicht deiner Variante.</td>
-            </tr>
-            <tr>
-              <th scope="row">Preisbeispiel</th>
-              <td>
-                Am <time datetime="2026-11-27">27. November 2026</time> waren
-                <strong>14,78 €</strong> angezeigt. Die zugehörige Größe war
-                nicht eindeutig erkennbar. Den Preis deiner Auswahl siehst du bei Temu.
-              </td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="ausstattung">
+          <table>
+            <caption>Angaben aus dem gezeigten Temu-Angebot vom 27. November 2026</caption>
+            <thead>
+              <tr>
+                <th scope="col">Merkmal</th>
+                <th scope="col">Angabe</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Aufteilung</th>
+                <td>Die abgebildete Ausführung hat zwei ausklappbare Ablagen und ein tieferes Bodenfach.</td>
+              </tr>
+              <tr>
+                <th scope="row">Gehäuse</th>
+                <td>Kunststoffbox mit Klappdeckel, Tragegriff und Verschluss an der Vorderseite.</td>
+              </tr>
+              <tr>
+                <th scope="row">Größen</th>
+                <td>Im Angebot sind Small, Medium, Large und Extra Large aufgeführt.</td>
+              </tr>
+              <tr>
+                <th scope="row">Innenausstattung</th>
+                <td>Die Auswahl enthält auch „No Partition“. Vergleiche die Innenansicht deiner Variante.</td>
+              </tr>
+              <tr>
+                <th scope="row">Preisbeispiel</th>
+                <td>14,78 € am 27. November 2026. Die zugehörige Größe war nicht eindeutig erkennbar.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="kaufhilfe" aria-labelledby="groesse">
+    <section class="section soft" id="kaufhilfe" aria-labelledby="groesse">
       <div class="container">
+        <p class="label">Kaufhilfe</p>
         <h2 id="groesse">Welche Größe passt zu deinen Packungen?</h2>
 
-        <div class="cards">
+        <div class="two">
           <article class="card">
             <h3>Die längste Schachtel zuerst messen</h3>
             <p>
@@ -380,62 +495,103 @@
       </div>
     </section>
 
-    <section class="section soft" aria-labelledby="fragen">
+    <section class="section" id="faq" aria-labelledby="fragen">
       <div class="container">
         <h2 id="fragen">Häufige Fragen zur Medikamentenbox</h2>
 
-        <details>
-          <summary>Hat jede Größe zwei ausklappbare Fächer?</summary>
-          <p>
-            Zwei Ablagen sind auf dem Hauptbild zu sehen. Das Angebot enthält
-            außerdem Varianten mit der Bezeichnung „No Partition“. Wähle zuerst
-            deine Größe und kontrolliere anschließend die abgebildete Aufteilung.
-          </p>
-        </details>
+        <div class="faq">
+          <details>
+            <summary>Hat jede Größe zwei ausklappbare Fächer?</summary>
+            <p>
+              Zwei Ablagen sind auf dem Hauptbild zu sehen. Das Angebot enthält
+              außerdem Varianten mit der Bezeichnung „No Partition“. Wähle zuerst
+              deine Größe und kontrolliere anschließend die abgebildete Aufteilung.
+            </p>
+          </details>
 
-        <details>
-          <summary>Wo lassen sich Pflaster und größere Packungen einsortieren?</summary>
-          <p>
-            Flache Pflasterpackungen lassen sich oben ablegen, sodass du sie
-            beim Öffnen gleich siehst. Für höhere Schachteln bietet sich das
-            Bodenfach an. Sie sollten beim Zuklappen unter die Ablagen passen.
-          </p>
-        </details>
+          <details>
+            <summary>Wo lassen sich Pflaster und größere Packungen einsortieren?</summary>
+            <p>
+              Flache Pflasterpackungen lassen sich oben ablegen, sodass du sie
+              beim Öffnen gleich siehst. Für höhere Schachteln bietet sich das
+              Bodenfach an. Sie sollten beim Zuklappen unter die Ablagen passen.
+            </p>
+          </details>
 
-        <details>
-          <summary>Ist der Verschluss abschließbar?</summary>
-          <p>
-            Das Produktbild zeigt einen Verschluss an der Vorderseite.
-            Ein Schloss oder eine bestätigte Kindersicherung geht aus den
-            vorliegenden Produktangaben nicht hervor.
-          </p>
-        </details>
+          <details>
+            <summary>Ist der Verschluss abschließbar?</summary>
+            <p>
+              Das Produktbild zeigt einen Verschluss an der Vorderseite.
+              Ein Schloss oder eine bestätigte Kindersicherung geht aus den
+              vorliegenden Produktangaben nicht hervor.
+            </p>
+          </details>
+        </div>
       </div>
     </section>
 
     <section class="section" id="angebot" aria-labelledby="angebotstitel">
       <div class="container">
-        <div class="offer">
+        <div class="cta">
           <h2 id="angebotstitel">Größe und Fächeraufteilung bei Temu auswählen</h2>
           <p>
             Vergleiche das Variantenbild mit deinen gewünschten Fächern
             und prüfe den angezeigten Preis für genau diese Ausführung.
           </p>
-          <a class="button"
-             href="https://www.tkqlhce.com/click-101879213-15584362?url=https%3A%2F%2Fwww.temu.com%2Fde-en%2F1pc-small-medium-large-and-enlarged-sizes-for-you--from-medicine-storage-box-medicine-box-lid-type-storage-box-multi-layer-high-quality-plastic-medicine-box-multifunctional-flip-type-household-medicine-storage-and-sorting-box-g-601100494981461.html"
-             target="_blank" rel="sponsored nofollow noopener"
-             data-affiliate="temu" data-link-type="item" data-placement="angebot">
-            Produkt bei Temu ansehen →
-          </a>
-          <p>Werbung · Affiliate-Link</p>
+          <a
+            class="button"
+            href="https://www.tkqlhce.com/click-101879213-15584362?url=https%3A%2F%2Fwww.temu.com%2Fde-en%2F1pc-small-medium-large-and-enlarged-sizes-for-you--from-medicine-storage-box-medicine-box-lid-type-storage-box-multi-layer-high-quality-plastic-medicine-box-multifunctional-flip-type-household-medicine-storage-and-sorting-box-g-601100494981461.html"
+            target="_blank"
+            rel="sponsored nofollow noopener"
+            data-affiliate="temu"
+            data-link-type="item"
+            data-placement="angebot"
+          >Produkt bei Temu ansehen →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft" id="weitere-ideen">
+      <div class="container">
+        <h2>Weitere Ideen für den Haushalt</h2>
+
+        <div class="two">
+          <article class="card">
+            <h3>
+              <a href="/haushalt/muelleimer-32-liter-mit-pedal-schublade-rollen.html">
+                Schmaler Mülleimer mit Schublade
+              </a>
+            </h3>
+            <p>Zwei Behälter übereinander für schmale Stellflächen.</p>
+          </article>
+
+          <article class="card">
+            <h3>
+              <a href="/haushalt/brotkasten-bambus-2-etagen-sichtfenster.html">
+                Brotkasten aus Bambus mit zwei Etagen
+              </a>
+            </h3>
+            <p>Stauraum für Brot und Brötchen auf der Küchenarbeitsplatte.</p>
+          </article>
         </div>
       </div>
     </section>
   </main>
 
+  <div class="disclosure">
+    <div class="container">
+      <strong>Affiliate-Hinweis.</strong>
+      Diese Seite enthält Werbung und Affiliate-Links. Bei einem Kauf über
+      unsere Links erhalten wir möglicherweise eine Provision.
+      Für dich entstehen dadurch keine zusätzlichen Kosten.
+    </div>
+  </div>
+
   <footer>
     <div class="container">
-      <strong translate="no">ShopFunde</strong>
+      <strong>ShopFunde</strong>
+      <p>Praktische Produktideen und Kaufhilfen für deinen Alltag.</p>
+
       <nav aria-label="Fußnavigation">
         <a href="/">Startseite</a>
         <a href="/kontakt.html">Kontakt</a>
@@ -444,7 +600,8 @@
         <a href="/affiliate-hinweis.html">Affiliate-Hinweis</a>
         <a href="/sitemap.xml">Sitemap</a>
       </nav>
-      <p>© <span id="year">2026</span> <span translate="no">ShopFunde</span></p>
+
+      <p>© <span id="year">2026</span> ShopFunde. Alle Rechte vorbehalten.</p>
     </div>
   </footer>
 
